@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .form-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 400px;
+        }
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .form-container label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .form-container input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .form-container button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .form-container button:hover {
+            background-color: #45a049;
+        }
+        .form-container .secondary-button {
+            background-color: #007BFF;
+        }
+        .form-container .secondary-button:hover {
+            background-color: #0056b3;
+        }
+        .form-container .link-container {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .form-container .link-container a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+        .form-container .link-container a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Đăng Nhập</h2>
+        <form action="login.php" method="POST">
+            <label for="tenDangNhap">Tên Đăng Nhập</label>
+            <input type="text" id="tenDangNhap" name="tenDangNhap" required>
+
+            <label for="matKhau">Mật Khẩu</label>
+            <input type="password" id="matKhau" name="matKhau" required>
+
+            <button type="submit">Đăng Nhập</button>
+        </form>
+
+        <!-- Nút đăng nhập bằng email -->
+        <form action="login_by_email.php" method="POST">
+            <button type="submit" class="secondary-button">Đăng Nhập bằng Email</button>
+        </form>
+
+        <div class="link-container">
+            <p>Chưa có tài khoản? <a href="register.html">Đăng ký ngay</a></p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tìm Kiếm Chuyến Đi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .form-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 400px;
+        }
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .form-container label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .form-container input, 
+        .form-container select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .form-container button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .form-container button:hover {
+            background-color: #45a049;
+        }
+        .trip-type {
+            margin-bottom: 15px;
+            display: flex;             /* đưa radio về 1 hàng */
+            justify-content: center;   /* căn giữa */
+            gap: 30px;                 /* khoảng cách giữa 2 ô */
+        }
+        .trip-type label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Tìm Kiếm Chuyến Đi</h2>
+
+        <!-- Chọn loại chuyến đi bằng radio -->
+        <div class="trip-type">
+            <label>
+                <input type="radio" name="tripType" value="one-way" checked onchange="toggleReturnDate()"> Một Chiều
+            </label>
+            <label>
+                <input type="radio" name="tripType" value="round-trip" onchange="toggleReturnDate()"> Khứ Hồi
+            </label>
+        </div>
+
+        <!-- Form tìm kiếm chuyến đi -->
+        <form action="tim_kiem_chuyen_di.php" method="POST">
+            <label for="nhapDiemDi">Điểm Đi</label>
+            <input type="text" id="nhapDiemDi" name="nhapDiemDi" required>
+
+            <label for="nhapDiemDen">Điểm Đến</label>
+            <input type="text" id="nhapDiemDen" name="nhapDiemDen" required>
+
+            <label for="ngayDi">Ngày Đi</label>
+            <input type="date" id="ngayDi" name="ngayDi" required>
+
+            <label for="gioDi">Giờ Đi</label>
+            <input type="time" id="gioDi" name="gioDi" required>
+
+            <!-- Thêm trường ngày về cho chuyến khứ hồi -->
+            <div id="returnDateField" style="display: none;">
+                <label for="ngayVe">Ngày Về</label>
+                <input type="date" id="ngayVe" name="ngayVe">
+            </div>
+
+            <button type="submit">Tìm Kiếm Chuyến Đi</button>
+        </form>
+    </div>
+
+    <script>
+        function toggleReturnDate() {
+            const tripType = document.querySelector('input[name="tripType"]:checked').value;
+            const returnDateField = document.getElementById('returnDateField');
+            if (tripType === 'round-trip') {
+                returnDateField.style.display = 'block';
+            } else {
+                returnDateField.style.display = 'none';
+            }
+        }
+
+        // Gọi mặc định để ẩn ngày về khi chọn Một Chiều
+        toggleReturnDate();
+    </script>
+</body>
+</html>
